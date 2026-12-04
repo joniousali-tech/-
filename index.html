@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1730">
+  <title>دیدبان هوا | سامانه هوشمند هواشناسی</title>
+  <link rel="preconnect" href="https://api.open-meteo.com">
+  <link rel="preconnect" href="https://geocoding-api.open-meteo.com">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="صفحه اصلی">
+        <span class="brand-mark">☼</span>
+        <span><b>دیدبان هوا</b><small>سامانه برخط پایش آب‌وهوا</small></span>
+      </a>
+      <div class="top-actions">
+        <span class="live"><i></i> دریافت زنده داده‌ها</span>
+        <button id="locateBtn" class="icon-btn" title="استفاده از موقعیت من">⌖ <span>موقعیت من</span></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">WEATHER INTELLIGENCE</p>
+          <h1>وضعیت هوا را<br><em>دقیق‌تر</em> ببینید.</h1>
+          <p class="sub">پایش شرایط فعلی، پیش‌بینی ساعتی و چشم‌انداز هفت‌روزه با داده‌های هواشناسی برخط.</p>
+        </div>
+        <div class="search-wrap">
+          <label for="cityInput">جست‌وجوی شهر یا منطقه</label>
+          <div class="search-box">
+            <input id="cityInput" type="search" placeholder="مثلاً تهران، باکو، استانبول..." autocomplete="off">
+            <button id="searchBtn">جست‌وجو</button>
+          </div>
+          <div id="searchStatus" class="search-status" aria-live="polite">برای شروع، نام شهر را وارد کنید.</div>
+        </div>
+      </section>
+
+      <section id="weatherPanel" class="weather-panel" aria-live="polite">
+        <div class="loading"><span class="spinner"></span> در حال دریافت اطلاعات هواشناسی...</div>
+      </section>
+
+      <section class="section-heading">
+        <div><p class="eyebrow">FORECAST</p><h2>پیش‌بینی روزهای آینده</h2></div>
+        <span class="muted">۷ روز آینده</span>
+      </section>
+      <section id="daily" class="daily-grid">
+        <div class="loading">در انتظار دریافت داده‌ها...</div>
+      </section>
+
+      <section class="section-heading hourly-heading">
+        <div><p class="eyebrow">NEXT HOURS</p><h2>پیش‌بینی ساعتی</h2></div>
+        <span class="muted">۲۴ ساعت آینده</span>
+      </section>
+      <section id="hourly" class="hourly-strip">
+        <div class="loading">در انتظار دریافت داده‌ها...</div>
+      </section>
+
+      <section class="details-grid">
+        <article class="detail-card">
+          <div class="card-title"><span>◉</span> شاخص‌های جوی</div>
+          <div id="metrics" class="metrics"><div class="loading">در انتظار داده‌ها...</div></div>
+        </article>
+        <article class="detail-card">
+          <div class="card-title"><span>ⓘ</span> درباره داده‌ها</div>
+          <p class="info-text">اطلاعات این داشبورد از سرویس عمومی Open‑Meteo دریافت می‌شود. پیش‌بینی‌ها خروجی مدل‌های عددی هواشناسی هستند و ممکن است با شرایط واقعی، به‌ویژه در رخدادهای سریع و محلی، اختلاف داشته باشند.</p>
+          <p class="updated" id="updatedAt">زمان به‌روزرسانی: —</p>
+          <p class="source">منبع: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open‑Meteo</a></p>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      <span>© <span id="year"></span> دیدبان هوا</span>
+      <span>برای تصمیم‌های ایمنی و هشدارهای رسمی، اطلاعیه‌های سازمان هواشناسی محل خود را ملاک قرار دهید.</span>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
